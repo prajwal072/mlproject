@@ -4,27 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Exam Performance Indicator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            color: #1d2b36;
+            background: radial-gradient(circle at top, #2f6b57, #173a30);
+        }
+        header { text-align: center; color: #fff; margin-bottom: 24px; }
+        h1 { font: 700 clamp(2.4rem, 7vw, 3.8rem) 'Caveat', cursive; margin: 0; }
+        header p { margin: 4px 0 0; color: #ffe566; }
+        form {
+            max-width: 680px;
+            margin: auto;
+            padding: 32px 32px 32px 52px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, transparent 30px, #f08a8a 30px 32px, transparent 32px) #fffdf5;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+        label { display: block; font-weight: 700; margin-bottom: 6px; }
+        select, input {
+            width: 100%;
+            padding: 11px;
+            font: inherit;
+            background: #fff;
+            border: 2px solid #b9cbe0;
+            border-radius: 6px;
+        }
+        select:focus, input:focus { outline: 3px solid #ffd60a; border-color: #173a30; }
+        button {
+            grid-column: 1 / -1;
+            padding: 14px;
+            font: 700 1.7rem 'Caveat', cursive;
+            cursor: pointer;
+            background: #ffd60a;
+            border: 2px solid #1d2b36;
+            border-radius: 40px;
+            box-shadow: 0 5px 0 #1d2b36;
+        }
+        button:active { transform: translateY(5px); box-shadow: none; }
+        .result { text-align: center; color: #fff; margin-top: 28px; }
+        .score {
+            display: inline-block;
+            min-width: 170px;
+            padding: 22px 30px;
+            font: 700 3.5rem 'Caveat', cursive;
+            color: #d62828;
+            background: #fffdf5;
+            border: 5px solid #d62828;
+            border-radius: 50%;
+            transform: rotate(-5deg);
+        }
+    </style>
 </head>
 <body>
-    <h1>Student Exam Performance Indicator</h1>
+    <header>
+        <h1>Student Exam Performance</h1>
+        <p>Fill in the details to predict your maths score</p>
+    </header>
 
-    <!-- An empty action posts back to the same URL that showed this page -->
     <form action="" method="post">
-        <h1>Student Exam Performance Prediction</h1>
-
         <div>
             <label for="gender">Gender</label>
             <select id="gender" name="gender" required>
-                <option value="" selected disabled>Select your Gender</option>
+                <option value="" selected disabled>Select your gender</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
             </select>
         </div>
-
         <div>
-            <label for="ethnicity">Race or Ethnicity</label>
+            <label for="ethnicity">Race or ethnicity</label>
             <select id="ethnicity" name="ethnicity" required>
-                <option value="" selected disabled>Select Ethnicity</option>
+                <option value="" selected disabled>Select ethnicity</option>
                 <option value="group A">Group A</option>
                 <option value="group B">Group B</option>
                 <option value="group C">Group C</option>
@@ -32,11 +90,10 @@
                 <option value="group E">Group E</option>
             </select>
         </div>
-
         <div>
-            <label for="parental_level_of_education">Parental Level of Education</label>
+            <label for="parental_level_of_education">Parental education</label>
             <select id="parental_level_of_education" name="parental_level_of_education" required>
-                <option value="" selected disabled>Select Parent Education</option>
+                <option value="" selected disabled>Select parent education</option>
                 <option value="associate's degree">Associate's degree</option>
                 <option value="bachelor's degree">Bachelor's degree</option>
                 <option value="high school">High school</option>
@@ -45,42 +102,38 @@
                 <option value="some high school">Some high school</option>
             </select>
         </div>
-
         <div>
-            <label for="lunch">Lunch Type</label>
+            <label for="lunch">Lunch type</label>
             <select id="lunch" name="lunch" required>
-                <option value="" selected disabled>Select Lunch Type</option>
+                <option value="" selected disabled>Select lunch type</option>
                 <option value="free/reduced">Free/Reduced</option>
                 <option value="standard">Standard</option>
             </select>
         </div>
-
         <div>
-            <label for="test_preparation_course">Test preparation Course</label>
+            <label for="test_preparation_course">Test preparation course</label>
             <select id="test_preparation_course" name="test_preparation_course" required>
-                <option value="" selected disabled>Select Test_course</option>
+                <option value="" selected disabled>Select course status</option>
                 <option value="none">None</option>
                 <option value="completed">Completed</option>
             </select>
         </div>
-
         <div>
-            <label for="writing_score">Writing Score out of 100</label>
-            <input type="number" id="writing_score" name="writing_score"
-                   placeholder="Enter your score" min="0" max="100" required>
+            <label for="writing_score">Writing score (out of 100)</label>
+            <input type="number" id="writing_score" name="writing_score" min="0" max="100" placeholder="0 to 100" required>
         </div>
-
         <div>
-            <label for="reading_score">Reading Score out of 100</label>
-            <input type="number" id="reading_score" name="reading_score"
-                   placeholder="Enter your score" min="0" max="100" required>
+            <label for="reading_score">Reading score (out of 100)</label>
+            <input type="number" id="reading_score" name="reading_score" min="0" max="100" placeholder="0 to 100" required>
         </div>
-
-        <div>
-            <input type="submit" value="Predict your Maths Score">
-        </div>
+        <button type="submit">Predict your maths score</button>
     </form>
 
-    <h2>THE prediction is {{results}}</h2>
+    {% if results is defined and results != '' %}
+    <div class="result">
+        <h2>Your predicted maths score</h2>
+        <div class="score">{{ results }}</div>
+    </div>
+    {% endif %}
 </body>
 </html>
